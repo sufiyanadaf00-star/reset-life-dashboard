@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Reset: Life Dashboard",
+    "slug": "reset-life-dashboard",
+    "version": "1.0.0",
+    "scheme": "reset",
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
