@@ -16,8 +16,7 @@ export default function LoginScreen() {
   async function handleLogin() {
     if (!email.trim()) { setError('Please enter your email'); return }
     if (!password) { setError('Please enter your password'); return }
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
     if (error) { setError(error.message); setLoading(false) }
     else router.replace('/(tabs)')
