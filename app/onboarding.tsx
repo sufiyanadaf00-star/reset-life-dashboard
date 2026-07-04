@@ -39,8 +39,6 @@ export default function OnboardingScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: Colors.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-
-        {/* Progress dots */}
         <View style={styles.dots}>
           {[1, 2, 3].map(i => (
             <View key={i} style={[styles.dot, step >= i && styles.dotActive, step === i && styles.dotCurrent]} />
@@ -54,9 +52,7 @@ export default function OnboardingScreen() {
             <Text style={styles.subtitle}>Your beautiful life dashboard.{'\n'}Built just for you 💜</Text>
             <View style={styles.featureList}>
               {['Track your goals & habits 🎯', 'Manage your money 💰', 'Log your wellness 🧘', 'Chat with AI coach 🏆'].map((f, i) => (
-                <View key={i} style={styles.featureRow}>
-                  <Text style={styles.featureText}>{f}</Text>
-                </View>
+                <View key={i} style={styles.featureRow}><Text style={styles.featureText}>{f}</Text></View>
               ))}
             </View>
             <TouchableOpacity style={styles.button} onPress={() => setStep(2)}>
@@ -70,19 +66,8 @@ export default function OnboardingScreen() {
             <View style={styles.emojiCircle}><Text style={styles.bigEmoji}>👋</Text></View>
             <Text style={styles.title}>What's your name?</Text>
             <Text style={styles.subtitle}>We'll personalize your experience</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter your name"
-              placeholderTextColor={Colors.subtext}
-              value={name}
-              onChangeText={setName}
-              autoCapitalize="words"
-              autoFocus
-            />
-            <TouchableOpacity
-              style={[styles.button, !name.trim() && styles.buttonDisabled]}
-              onPress={() => { if (name.trim()) setStep(3) }}
-            >
+            <TextInput style={styles.input} placeholder="Enter your name" placeholderTextColor={Colors.subtext} value={name} onChangeText={setName} autoCapitalize="words" autoFocus />
+            <TouchableOpacity style={[styles.button, !name.trim() && styles.buttonDisabled]} onPress={() => { if (name.trim()) setStep(3) }}>
               <Text style={styles.buttonText}>Continue →</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.skipBtn} onPress={() => setStep(3)}>
@@ -98,24 +83,14 @@ export default function OnboardingScreen() {
             <Text style={styles.subtitle}>Select the areas you want to grow in</Text>
             <View style={styles.catGrid}>
               {CATEGORIES.map(cat => (
-                <TouchableOpacity
-                  key={cat.id}
-                  style={[styles.catCard, selected.includes(cat.id) && styles.catCardActive]}
-                  onPress={() => toggleCategory(cat.id)}
-                >
+                <TouchableOpacity key={cat.id} style={[styles.catCard, selected.includes(cat.id) && styles.catCardActive]} onPress={() => toggleCategory(cat.id)}>
                   <Text style={styles.catEmoji}>{cat.emoji}</Text>
                   <Text style={[styles.catLabel, selected.includes(cat.id) && styles.catLabelActive]}>{cat.label}</Text>
-                  {selected.includes(cat.id) && (
-                    <View style={styles.checkBadge}><Text style={styles.checkBadgeText}>✓</Text></View>
-                  )}
+                  {selected.includes(cat.id) && <View style={styles.checkBadge}><Text style={styles.checkBadgeText}>✓</Text></View>}
                 </TouchableOpacity>
               ))}
             </View>
-            <TouchableOpacity
-              style={[styles.button, selected.length === 0 && styles.buttonDisabled, saving && { opacity: 0.7 }]}
-              onPress={handleFinish}
-              disabled={selected.length === 0 || saving}
-            >
+            <TouchableOpacity style={[styles.button, selected.length === 0 && styles.buttonDisabled, saving && { opacity: 0.7 }]} onPress={handleFinish} disabled={selected.length === 0 || saving}>
               {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Start My Reset 🚀</Text>}
             </TouchableOpacity>
             {selected.length > 0 && <Text style={styles.selectedCount}>{selected.length} area{selected.length > 1 ? 's' : ''} selected 💜</Text>}

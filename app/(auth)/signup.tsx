@@ -18,8 +18,7 @@ export default function SignupScreen() {
     if (!name.trim()) { setError('Please enter your name'); return }
     if (!email.trim()) { setError('Please enter your email'); return }
     if (password.length < 6) { setError('Password must be at least 6 characters'); return }
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     const { error } = await supabase.auth.signUp({ email: email.trim(), password, options: { data: { name: name.trim() } } })
     if (error) { setError(error.message); setLoading(false); return }
     router.replace('/onboarding')
